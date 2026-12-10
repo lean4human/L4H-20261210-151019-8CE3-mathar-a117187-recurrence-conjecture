@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151019-8CE3-mathar-a117187-recurrence-conjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C(x)$ be the ordinary generating series of the Catalan numbers, and define the coefficients of the OEIS A117187 generating series by\n\n$$C(x)=\\sum_{m\\ge 0}\\frac{1}{m+1}\\binom{2m}{m}x^m.$$\n\n$$F(x)=\\frac{(1+x)C(x^2)}{(1-x^2C(x^2))\\sqrt{1-4x^2}},\\qquad a(n)=[x^n]F(x).$$\n\nProve Mathar’s conjectured recurrence for every natural number $n\\ge 3$.\n\n$$\n\\begin{aligned}\n&(n+4)(31n-12)a(n)\\\\\n&\\quad +(37n^2+24n-156)a(n-1)\\\\\n&\\quad -4(31n^2+81n+24)a(n-2)\\\\\n&\\quad -4(37n+24)(n-1)a(n-3)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s recurrence conjecture for OEIS A117187",
+          "value": "The conjecture specifies an exact polynomial-coefficient recurrence for all coefficients of a Catalan-based formal series. Together with the first three terms it determines the entire sequence, and it certifies D-finiteness of the ordinary generating series."
+        },
+        "zh": {
+          "statement": "设 $C(x)$ 为 Catalan 数的普通生成级数，并通过 OEIS A117187 给出的生成级数定义系数。\n\n$$C(x)=\\sum_{m\\ge 0}\\frac{1}{m+1}\\binom{2m}{m}x^m.$$\n\n$$F(x)=\\frac{(1+x)C(x^2)}{(1-x^2C(x^2))\\sqrt{1-4x^2}},\\qquad a(n)=[x^n]F(x).$$\n\n证明 Mathar 猜想的递推式对所有自然数 $n\\ge 3$ 成立。\n\n$$\n\\begin{aligned}\n&(n+4)(31n-12)a(n)\\\\\n&\\quad +(37n^2+24n-156)a(n-1)\\\\\n&\\quad -4(31n^2+81n+24)a(n-2)\\\\\n&\\quad -4(37n+24)(n-1)a(n-3)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A117187 的递推猜想",
+          "value": "猜想为以 Catalan 数为基础的形式级数的全部系数给出精确的多项式系数递推式。该递推式与前三项共同确定整个数列，并确证普通生成级数的 D-有限性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A117187, internal revision 9, third and final FORMULA (%F) line, dated December 10, 2011, beginning “Conjecture D-finite with recurrence”. See %N for the generating series and %O for the offset.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry entered the generating-series definition in 2006. R. J. Mathar proposed the printed polynomial recurrence in 2011. The fixed TrureTuring declaration proves the full index range for the literal generating series and establishes the root normalization and unit inverse. The recurrence entails the D-finiteness mentioned in the same FORMULA line.\n\nPaul Barry 于 2006 年登记生成级数定义，R. J. Mathar 于 2011 年提出该多项式递推式。固定 TrureTuring 声明从原生成级数证明完整下标范围的递推式，同时确立平方根归一化和单位逆元。该递推式蕴含同一 FORMULA 行所述的 D-有限性。",
+        "revision": "f28cb08fb417e843d853ca9f3ced0ef26d0078f2",
+        "sha256": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd"
+      },
+      "state": "preparing",
+      "target_digest": "7f02bfb9ced22d08691a8198102d5d535a09b02a106f5140991205468865c06e"
+    }
+  }
 }
