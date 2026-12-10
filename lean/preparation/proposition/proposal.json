@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(x)$ be the ordinary generating series of the Catalan numbers, and define the coefficients of the OEIS A117187 generating series by\n\n$$C(x)=\\sum_{m\\ge 0}\\frac{1}{m+1}\\binom{2m}{m}x^m.$$",
+      "id": "catalan-series",
+      "lean_fragment": "noncomputable def MatharA117187Target.catalanSquare : PowerSeries ℤ :=\n  expand 2 (by decide) (PowerSeries.catalanSeries.map (Nat.castRingHom ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in $\\mathbb Z[[x]]$. The square root is the unique formal series $S(x)$ with $S(0)=1$ and $S(x)^2=1-4x^2$. Equivalently, $S(x)=1-2x^2C(x^2)$.",
+      "id": "normalized-root",
+      "lean_fragment": "noncomputable def MatharA117187Target.sourceRoot : PowerSeries ℤ :=\n  1 - 2 * X ^ 2 * MatharA117187Target.catalanSquare",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(x)=\\frac{(1+x)C(x^2)}{(1-x^2C(x^2))\\sqrt{1-4x^2}},\\qquad a(n)=[x^n]F(x).$$",
+      "id": "generating-series-and-coefficient",
+      "lean_fragment": "noncomputable def MatharA117187Target.denominator : PowerSeries ℤ :=\n  (1 - X ^ 2 * MatharA117187Target.catalanSquare) * MatharA117187Target.sourceRoot\n\nnoncomputable def MatharA117187Target.sourceSeries : PowerSeries ℤ :=\n  (1 + X) * MatharA117187Target.catalanSquare *\n    invOfUnit MatharA117187Target.denominator 1\n\nnoncomputable def MatharA117187Target.a (n : ℕ) : ℤ :=\n  coeff n MatharA117187Target.sourceSeries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator has coefficient of degree zero equal to $1$, so its reciprocal is its multiplicative inverse in this formal series ring.",
+      "id": "denominator-unit",
+      "lean_fragment": "noncomputable def MatharA117187Target.denominator : PowerSeries ℤ :=\n  (1 - X ^ 2 * MatharA117187Target.catalanSquare) * MatharA117187Target.sourceRoot\n\nnoncomputable def MatharA117187Target.sourceSeries : PowerSeries ℤ :=\n  (1 + X) * MatharA117187Target.catalanSquare *\n    invOfUnit MatharA117187Target.denominator 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sequence indices start at $0$. The bound $n\\ge 3$ is the full domain on which all four indices in the recurrence are nonnegative. Recurrence arithmetic is in $\\mathbb Z$.",
+      "id": "legal-index-domain",
+      "lean_fragment": "noncomputable def MatharA117187Target.a (n : ℕ) : ℤ :=\n  coeff n MatharA117187Target.sourceSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((n : ℤ) + 4) * (31 * n - 12) * MatharA117187Target.a n +\n    (37 * (n : ℤ) ^ 2 + 24 * n - 156) * MatharA117187Target.a (n - 1) -\n    4 * (31 * (n : ℤ) ^ 2 + 81 * n + 24) * MatharA117187Target.a (n - 2) -\n    4 * (37 * (n : ℤ) + 24) * (n - 1) * MatharA117187Target.a (n - 3) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Mathar’s conjectured recurrence for every natural number $n\\ge 3$.\n\n$$\n\\begin{aligned}\n&(n+4)(31n-12)a(n)\\\\\n&\\quad +(37n^2+24n-156)a(n-1)\\\\\n&\\quad -4(31n^2+81n+24)a(n-2)\\\\\n&\\quad -4(37n+24)(n-1)a(n-3)=0.\n\\end{aligned}\n$$",
+      "id": "printed-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((n : ℤ) + 4) * (31 * n - 12) * MatharA117187Target.a n +\n    (37 * (n : ℤ) ^ 2 + 24 * n - 156) * MatharA117187Target.a (n - 1) -\n    4 * (31 * (n : ℤ) ^ 2 + 81 * n + 24) * MatharA117187Target.a (n - 2) -\n    4 * (37 * (n : ℤ) + 24) * (n - 1) * MatharA117187Target.a (n - 3) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f28cb08fb417e843d853ca9f3ced0ef26d0078f2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the source coefficients through the normalized formal square root and the genuine denominator inverse, and states the printed recurrence on its full index domain.",
+      "credit": "Paul Barry entered the sequence and generating series in 2006. R. J. Mathar proposed the recurrence in 2011. The later complete formal proof is credited to Trureturing at the fixed A117187MatharRecurrence.result declaration.",
+      "motivation": "The recurrence gives a finite polynomial-coefficient rule for the Catalan-based sequence A117187 and entails D-finiteness of its ordinary generating series over the rationals.",
+      "statement": "Let $C(x)$ be the ordinary generating series of the Catalan numbers, and define the coefficients of the OEIS A117187 generating series by\n\n$$C(x)=\\sum_{m\\ge 0}\\frac{1}{m+1}\\binom{2m}{m}x^m.$$\n\n$$F(x)=\\frac{(1+x)C(x^2)}{(1-x^2C(x^2))\\sqrt{1-4x^2}},\\qquad a(n)=[x^n]F(x).$$\n\nProve Mathar’s conjectured recurrence for every natural number $n\\ge 3$.\n\n$$\n\\begin{aligned}\n&(n+4)(31n-12)a(n)\\\\\n&\\quad +(37n^2+24n-156)a(n-1)\\\\\n&\\quad -4(31n^2+81n+24)a(n-2)\\\\\n&\\quad -4(37n+24)(n-1)a(n-3)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s recurrence conjecture for OEIS A117187"
+    },
+    "zh": {
+      "contribution": "Lean 用归一化形式平方根和分母的乘法逆元构造原条目的生成级数，再对全部合法下标写出原递推等式。",
+      "credit": "Paul Barry 于 2006 年登记数列及生成级数。R. J. Mathar 于 2011 年提出递推。后续完整形式化证明归功于 Trureturing 的固定声明 A117187MatharRecurrence.result。",
+      "motivation": "这条多项式系数递推刻画由卡塔兰级数定义的 A117187 数列，并蕴含其普通生成级数在有理数域上的 D-有限性。",
+      "statement": "设 $C(x)$ 为 Catalan 数的普通生成级数，并通过 OEIS A117187 给出的生成级数定义系数。\n\n$$C(x)=\\sum_{m\\ge 0}\\frac{1}{m+1}\\binom{2m}{m}x^m.$$\n\n$$F(x)=\\frac{(1+x)C(x^2)}{(1-x^2C(x^2))\\sqrt{1-4x^2}},\\qquad a(n)=[x^n]F(x).$$\n\n证明 Mathar 猜想的递推式对所有自然数 $n\\ge 3$ 成立。\n\n$$\n\\begin{aligned}\n&(n+4)(31n-12)a(n)\\\\\n&\\quad +(37n^2+24n-156)a(n-1)\\\\\n&\\quad -4(31n^2+81n+24)a(n-2)\\\\\n&\\quad -4(37n+24)(n-1)a(n-3)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 OEIS A117187 的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151019-8CE3-mathar-a117187-recurrence-conjecture",
+  "review_scope": {
+    "boundary_cases": "The first legal case is n = 3 and its lags reach a(0). All three natural subtractions agree with ordinary index subtraction on the stated domain.",
+    "correspondence": {
+      "conclusion": "The four-term signed polynomial residual printed in the final %F is zero for every natural n beginning at three.",
+      "correspondence": "Frozen Target lines 5–19 implement the formula from %N, and lines 21–26 reproduce every lag, factor, sign and coefficient of the final %F equality.",
+      "definitions": "The series starts with the standard Catalan C, substitutes X², uses the constant-one square root and divides by the full unit denominator. The sequence is the degree-n coefficient.",
+      "hypotheses": "The recurrence is over natural n with 3 ≤ n, determined by offset zero and the largest lag. The formal series definitions fix the integer coefficient ring and the inverse convention.",
+      "reviewer": "site-review-y5VKryoUS8H8905yVe-VXGF-I3Renq_QNkn4yGgEyks",
+      "scope": "The archive’s one independent conjecture is the literal recurrence. The same source line’s D-finiteness follows by P-recursive/D-finite equivalence over ℚ. Other entry formulas are presented as identities.",
+      "source_statement": "OEIS A117187 internal revision 9, final %F at archived HTML line 169, gives Mathar’s polynomial recurrence. The %N, %O and %A fields locate the definition, offset and entry attribution."
+    },
+    "dependencies": "The target imports Mathlib for Catalan series, expansion, formal inverse and coefficient extraction. The existing proof cites the final conjunct of the separately fixed Trureturing result.",
+    "domains": "Formal power series are over ℤ. Coefficient indices are in ℕ with offset zero. Polynomial factors and the recurrence equality are evaluated in ℤ.",
+    "nonvacuity": "Natural indices n ≥ 3 exist and extend without bound, and the generating series concretely determines all coefficients used by the recurrence.",
+    "preparer": "site-publication-f28cb08fb417e843d853ca9f3ced0ef26d0078f2",
+    "reviewer": "site-review-y5VKryoUS8H8905yVe-VXGF-I3Renq_QNkn4yGgEyks",
+    "source_sha256": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd",
+    "target_digest": "7f02bfb9ced22d08691a8198102d5d535a09b02a106f5140991205468865c06e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A117187, internal revision 9, third and final FORMULA (%F) line, dated December 10, 2011, beginning “Conjecture D-finite with recurrence”. See %N for the generating series and %O for the offset.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry entered the generating-series definition in 2006. R. J. Mathar proposed the printed polynomial recurrence in 2011. The fixed TrureTuring declaration proves the full index range for the literal generating series and establishes the root normalization and unit inverse. The recurrence entails the D-finiteness mentioned in the same FORMULA line.\n\nPaul Barry 于 2006 年登记生成级数定义，R. J. Mathar 于 2011 年提出该多项式递推式。固定 TrureTuring 声明从原生成级数证明完整下标范围的递推式，同时确立平方根归一化和单位逆元。该递推式蕴含同一 FORMULA 行所述的 D-有限性。",
+    "revision": "f28cb08fb417e843d853ca9f3ced0ef26d0078f2",
+    "sha256": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd"
+  },
+  "source_digest": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd",
+  "sources": {
+    "README.md": {
+      "sha256": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def MatharA117187Target.catalanSquare : PowerSeries ℤ :=\n  expand 2 (by decide) (PowerSeries.catalanSeries.map (Nat.castRingHom ℤ))\n\nnoncomputable def MatharA117187Target.sourceRoot : PowerSeries ℤ :=\n  1 - 2 * X ^ 2 * MatharA117187Target.catalanSquare\n\nnoncomputable def MatharA117187Target.denominator : PowerSeries ℤ :=\n  (1 - X ^ 2 * MatharA117187Target.catalanSquare) * MatharA117187Target.sourceRoot\n\nnoncomputable def MatharA117187Target.sourceSeries : PowerSeries ℤ :=\n  (1 + X) * MatharA117187Target.catalanSquare *\n    invOfUnit MatharA117187Target.denominator 1\n\nnoncomputable def MatharA117187Target.a (n : ℕ) : ℤ :=\n  coeff n MatharA117187Target.sourceSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((n : ℤ) + 4) * (31 * n - 12) * MatharA117187Target.a n +\n    (37 * (n : ℤ) ^ 2 + 24 * n - 156) * MatharA117187Target.a (n - 1) -\n    4 * (31 * (n : ℤ) ^ 2 + 81 * n + 24) * MatharA117187Target.a (n - 2) -\n    4 * (37 * (n : ℤ) + 24) * (n - 1) * MatharA117187Target.a (n - 3) = 0\n",
+    "state": "preparing",
+    "target_digest": "7f02bfb9ced22d08691a8198102d5d535a09b02a106f5140991205468865c06e"
+  },
+  "target_id": "proposition"
+}
