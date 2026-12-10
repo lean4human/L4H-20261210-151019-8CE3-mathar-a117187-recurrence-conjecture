@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The summation includes m = 0, whose Catalan coefficient is one. Expansion fixes the degree-zero term while moving each positive degree m to 2m.",
+      "clause": "catalan-series",
+      "conclusion": "The defined substituted series has the coefficient of C at each even degree 2m and zero at odd degrees, implementing exactly C(X²).",
+      "definitions": "Mathlib’s catalanSeries uses the standard Catalan coefficients. Mapping along Nat.castRingHom ℤ preserves those integral values and expand 2 substitutes X².",
+      "dependencies": "Target lines 5–6 use Mathlib PowerSeries.catalanSeries, map and expand. Upstream lines 24–26 use the integer Catalan carrier unfolded by Solution.lean.",
+      "hypotheses": "The only interpretation required here is a formal series over ℤ. The positive expansion factor is two, discharged concretely by decide.",
+      "nonvacuity": "This is a concrete power series with a fixed coefficient sequence. The target does not quantify over an arbitrary generating series.",
+      "quantifiers": "The sum ranges over each natural coefficient index m starting at zero. Lean represents the complete series, and expansion replaces the variable uniformly.",
+      "scope_and_credit": "OEIS %N at archived HTML line 157 identifies A000108 as the Catalan series. The entry’s %A at line 178 credits Paul Barry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the factor X² makes the subtraction vanish, giving constant coefficient one. The opposite root has constant coefficient minus one.",
+      "clause": "normalized-root",
+      "conclusion": "The target uses the manuscript’s explicit normalized branch in the denominator. Its square and uniqueness support that interpretation of the definition.",
+      "definitions": "The representative is 1 − 2X²C(X²). The fixed upstream theorem characterizes the same expression by its constant coefficient, square and uniqueness.",
+      "dependencies": "Frozen Target lines 8–9 define the expression. The upstream result at lines 165–168 supplies the root specification using the Catalan equation.",
+      "hypotheses": "The constant value one is the normalization condition. The ring is ℤ[[X]], so the square-root branch is selected by the formal constant coefficient.",
+      "nonvacuity": "The explicit Catalan expression supplies an actual series with the required normalization, and the saved upstream theorem certifies its square.",
+      "quantifiers": "The uniqueness assertion in the manuscript ranges over integer formal power series with constant coefficient one and the prescribed square. The target fixes its explicit representative.",
+      "scope_and_credit": "OEIS %N prints the square root at HTML line 157. The freeze spells out its formal interpretation, and Trureturing supplies the matching proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero, the numerator and denominator have constant coefficient one, so the resulting coefficient is one, agreeing with the first term in the entry.",
+      "clause": "generating-series-and-coefficient",
+      "conclusion": "Target sourceSeries multiplies the numerator by the inverse of the whole product, and Target a extracts its degree-n coefficient exactly as [xⁿ]F(x).",
+      "definitions": "The numerator is (1 + X) C(X²), and the denominator is the product of 1 − X²C(X²) with the normalized root. The coefficient is extracted by coeff n.",
+      "dependencies": "The definition relies on catalanSquare and sourceRoot, Mathlib invOfUnit and coeff. The upstream source_series and a unfold to the same construction.",
+      "hypotheses": "The series is interpreted over integer coefficients. The normalized root and the denominator’s constant coefficient one justify formal division by this product.",
+      "nonvacuity": "The target evaluates a pre-existing coefficient function determined by the displayed generating series. The recurrence places a substantive condition on those coefficients.",
+      "quantifiers": "The coefficient function is defined on all natural indices. Its recurrence later quantifies over exactly the legal range beginning at three.",
+      "scope_and_credit": "Paul Barry’s expansion in %N and zero offset in %O determine the sequence. The later proof is credited separately to the fixed Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both factors are one in degree zero, so the formal inverse exists from the start of the coefficient expansion without any localization of the index.",
+      "clause": "denominator-unit",
+      "conclusion": "Multiplication by invOfUnit denominator 1 encodes division by the actual product. The fixed upstream statement gives both multiplication orders equal to one.",
+      "definitions": "The denominator comprises 1 − X²C(X²) times the constant-one root. The argument 1 to invOfUnit specifies the unit constant coefficient.",
+      "dependencies": "Target lines 11–16 use Mathlib invOfUnit. The upstream denominator_inverse at lines 65–72 and result lines 169–170 confirm the unit and both inverse laws.",
+      "hypotheses": "Each factor has constant coefficient one, so their product is a unit over ℤ[[X]]. This is a consequence of the definitions already fixed by the target.",
+      "nonvacuity": "The unit inverse is available for the concrete denominator. Its construction makes sourceSeries a fully defined integer-coefficient power series.",
+      "quantifiers": "The denominator is one fixed formal series. Its inverse laws hold as equalities of full formal power series, covering every coefficient.",
+      "scope_and_credit": "The division in Barry’s %N is interpreted formally. The unit laws support the interpretation and add no independent question to Mathar’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first legal case n = 3 indexes a(3), a(2), a(1) and a(0). Below three the last printed lag is negative in ordinary index arithmetic.",
+      "clause": "legal-index-domain",
+      "conclusion": "Every legal natural n is tested against the recurrence. The natural subtractions agree with ordinary nonnegative lags throughout that domain.",
+      "definitions": "The sequence starts at index zero and uses coefficients of the literal series. The lags n − 1, n − 2 and n − 3 are natural indices.",
+      "dependencies": "The domain follows from %O line 175 and the final %F at line 169. Frozen Target uses a natural binder and a separate integer cast for polynomial arithmetic.",
+      "hypotheses": "The single implication premise is 3 ≤ n. It comes from offset zero and the largest printed lag of three, with no extra assumptions on coefficients.",
+      "nonvacuity": "The domain contains n = 3 and all greater natural indices. The series determines actual integer coefficients for all four lags there.",
+      "quantifiers": "The theorem quantifies over every n : ℕ with 3 ≤ n. There is no upper cutoff. The coefficient function itself is indexed by all of ℕ.",
+      "scope_and_credit": "The final %F line contains no printed onset. The full nonnegative-lag domain is the archive’s interpretation, consistent with the source’s zero offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the final lag is a(0). The universal statement includes this boundary in both the frozen target and the fixed upstream declaration.",
+      "clause": "printed-recurrence",
+      "conclusion": "The four lag terms are signed +, +, −, − and end in equality to zero. All printed coefficients, the two factors of 4, and the last factor n−1 match.",
+      "definitions": "Here a(n) is coeff n of the frozen sourceSeries. Signed coefficients and polynomial factors of n are in ℤ, while coefficient indices are natural.",
+      "dependencies": "Solution.lean unfolds the matching definitions and takes result.2.2.2 from the pinned upstream declaration. Production topic CI checks the citation.",
+      "hypotheses": "The premise 3 ≤ n makes the lag indices legal. The Catalan series, normalized root and two-sided inverse are fixed through the preceding definitions.",
+      "nonvacuity": "The assertion is about a concrete, independently defined sequence and includes infinitely many indices. The source lists actual initial coefficients.",
+      "quantifiers": "The equality holds for every natural n ≥ 3, in the positive proof direction. The cited final conjunct has the identical universal binder and premise.",
+      "scope_and_credit": "The recurrence is R. J. Mathar’s 2011 conjecture in final %F. The archived entry gives no complete proof. The later complete Lean result carries prior-solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c11a238ebbf1192c7167364f4fa5f7c0bb15d86b397ff7152b29b210642cc1c7",
+  "repository": "lean4human/L4H-20261210-151019-8CE3-mathar-a117187-recurrence-conjecture",
+  "reviewer_operation": "site-review-y5VKryoUS8H8905yVe-VXGF-I3Renq_QNkn4yGgEyks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry is the original source. Its %N at line 157 defines the series through the Catalan generating series, %O at line 175 supplies offset zero, and final %F at line 169 gives Mathar’s four-term recurrence. The frozen README and Target preserve these data and the entire domain n ≥ 3. The earlier %F lines and the %C line are stated formulas or identities. The D-finiteness in the conjecture wording follows from this exact polynomial-coefficient recurrence over ℚ and adds no independent question. The fixed Trureturing result proves the recurrence for the same series in the positive direction, and the saved publication content records that later proof as prior-solution.",
+  "source_digest": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd",
+  "target_id": "proposition"
+}
