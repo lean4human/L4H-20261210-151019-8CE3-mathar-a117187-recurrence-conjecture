@@ -24,6 +24,30 @@
           "value": "猜想为以 Catalan 数为基础的形式级数的全部系数给出精确的多项式系数递推式。该递推式与前三项共同确定整个数列，并确证普通生成级数的 D-有限性。"
         }
       },
+      "review": {
+        "boundary_cases": "The first legal case is n = 3 and its lags reach a(0). All three natural subtractions agree with ordinary index subtraction on the stated domain.",
+        "correspondence": {
+          "conclusion": "The four-term signed polynomial residual printed in the final %F is zero for every natural n beginning at three.",
+          "correspondence": "Frozen Target lines 5–19 implement the formula from %N, and lines 21–26 reproduce every lag, factor, sign and coefficient of the final %F equality.",
+          "definitions": "The series starts with the standard Catalan C, substitutes X², uses the constant-one square root and divides by the full unit denominator. The sequence is the degree-n coefficient.",
+          "hypotheses": "The recurrence is over natural n with 3 ≤ n, determined by offset zero and the largest lag. The formal series definitions fix the integer coefficient ring and the inverse convention.",
+          "reviewer": "site-review-y5VKryoUS8H8905yVe-VXGF-I3Renq_QNkn4yGgEyks",
+          "scope": "The archive’s one independent conjecture is the literal recurrence. The same source line’s D-finiteness follows by P-recursive/D-finite equivalence over ℚ. Other entry formulas are presented as identities.",
+          "source_statement": "OEIS A117187 internal revision 9, final %F at archived HTML line 169, gives Mathar’s polynomial recurrence. The %N, %O and %A fields locate the definition, offset and entry attribution."
+        },
+        "dependencies": "The target imports Mathlib for Catalan series, expansion, formal inverse and coefficient extraction. The existing proof cites the final conjunct of the separately fixed Trureturing result.",
+        "domains": "Formal power series are over ℤ. Coefficient indices are in ℕ with offset zero. Polynomial factors and the recurrence equality are evaluated in ℤ.",
+        "evidence": {
+          "audit_sha256": "d80285e9aa37269e42b71c0612f3a74fb1f094b44b145a50f51d365216d3d0a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c11a238ebbf1192c7167364f4fa5f7c0bb15d86b397ff7152b29b210642cc1c7"
+        },
+        "nonvacuity": "Natural indices n ≥ 3 exist and extend without bound, and the generating series concretely determines all coefficients used by the recurrence.",
+        "preparer": "site-publication-f28cb08fb417e843d853ca9f3ced0ef26d0078f2",
+        "reviewer": "site-review-y5VKryoUS8H8905yVe-VXGF-I3Renq_QNkn4yGgEyks",
+        "source_sha256": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd",
+        "target_digest": "7f02bfb9ced22d08691a8198102d5d535a09b02a106f5140991205468865c06e"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "f28cb08fb417e843d853ca9f3ced0ef26d0078f2",
         "sha256": "0912b50fe3d1025bfbadcf86039954863eb7b5dba6e1b76604a6a867e62707dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f02bfb9ced22d08691a8198102d5d535a09b02a106f5140991205468865c06e"
     }
   }
